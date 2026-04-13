@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tabla de Precios</title>
+    <link rel="stylesheet" href="style3.css">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicios de Algoritmia</title>
+</head>
+<body>
+    <h1>Ejercicios de Algoritmia</h1>
+
+    <!-- Ejercicio 1 -->
+    <h2>1. Palíndromo</h2>
+    <input type="text" id="inputPalindromo" placeholder="Escribe una frase">
+    <button onclick="probarPalindromo()">Evaluar</button>
+    <p id="resultadoPalindromo"></p>
+
+    <!-- Ejercicio 2 -->
+    <h2>2. Descuento</h2>
+    <input type="text" id="inputPrecios" placeholder="Ej: 100,200,350">
+    <input type="number" id="inputDescuento" placeholder="Descuento %">
+    <button onclick="probarDescuento()">Calcular</button>
+    <p id="resultadoDescuento"></p>
+
+    <!-- Ejercicio 3 -->
+    <h2>3. Contar palabras</h2>
+    <input type="text" id="inputOracion" placeholder="Escribe una oración">
+    <button onclick="probarConteo()">Contar</button>
+    <p id="resultadoConteo"></p>
+
+    <script>
+        // -------- Ejercicio 1 --------
+        function esPalindromo(texto) {
+            texto = texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            texto = texto.toLowerCase().replace(/\s+/g, "");
+
+            let izquierda = 0;
+            let derecha = texto.length - 1;
+
+            while (izquierda < derecha) {
+                if (texto[izquierda] !== texto[derecha]) {
+                    return false;
+                }
+                izquierda++;
+                derecha--;
+            }
+            return true;
+        }
+
+        function probarPalindromo() {
+            let texto = document.getElementById("inputPalindromo").value;
+            let resultado = esPalindromo(texto);
+            document.getElementById("resultadoPalindromo").innerText = resultado;
+        }
+
+        // -------- Ejercicio 2 --------
+        function calcularDescuento(precios, descuento) {
+            if (typeof descuento !== "number" || descuento < 0 || descuento > 100) {
+                return null;
+            }
+
+            let resultado = [];
+
+            for (let i = 0; i < precios.length; i++) {
+                let precioConDescuento = precios[i] * (1 - descuento / 100);
+                precioConDescuento = Math.round(precioConDescuento * 100) / 100;
+                resultado.push(precioConDescuento);
+            }
+
+            return resultado;
+        }
+
+        function probarDescuento() {
+            let preciosTexto = document.getElementById("inputPrecios").value;
+            let descuento = parseFloat(document.getElementById("inputDescuento").value);
+
+            let precios = preciosTexto.split(",").map(Number);
+            let resultado = calcularDescuento(precios, descuento);
+
+            document.getElementById("resultadoDescuento").innerText = 
+                resultado ? JSON.stringify(resultado) : "Descuento inválido";
+        }
+
+        // -------- Ejercicio 3 --------
+        function contarPalabras(oracion) {
+            oracion = oracion.toLowerCase();
+            oracion = oracion.replace(/[.,!?¿¡]/g, "");
+
+            let palabras = oracion.split(/\s+/);
+            let conteo = {};
+
+            for (let i = 0; i < palabras.length; i++) {
+                let palabra = palabras[i];
+                if (palabra.length === 0) continue;
+
+                if (conteo[palabra]) {
+                    conteo[palabra]++;
+                } else {
+                    conteo[palabra] = 1;
+                }
+            }
+
+            return conteo;
+        }
+
+        function probarConteo() {
+            let texto = document.getElementById("inputOracion").value;
+            let resultado = contarPalabras(texto);
+            document.getElementById("resultadoConteo").innerText = JSON.stringify(resultado);
+        }
+    </script>
+</body>
+</html>
+</body>
+</html>

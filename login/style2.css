@@ -1,0 +1,101 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* FONDO DEGRADADO */
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #5a4bff, #8b5cf6);
+}
+
+/* TARJETA */
+.login-card {
+    background: white;
+    padding: 40px;
+    width: 350px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+/* TITULOS */
+.login-card h2 {
+    margin-bottom: 5px;
+}
+
+.subtitle {
+    color: gray;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+form {
+    text-align: left;
+}
+
+label {
+    font-weight: bold;
+    display: block;
+    margin-top: 15px;
+}
+
+/* INPUTS */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* FOCUS (IMPORTANTE PARA EL SENA) */
+input:focus {
+    border-color: #5a4bff;
+    box-shadow: 0 0 5px rgba(90,75,255,0.5);
+}
+
+/* LINK OLVIDASTE */
+.forgot {
+    display: block;
+    text-align: right;
+    margin: 10px 0;
+    font-size: 14px;
+    color: #5a4bff;
+    text-decoration: none;
+}
+
+/* BOTÓN */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #5a4bff, #8b5cf6);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* HOVER BOTÓN */
+button:hover {
+    opacity: 0.8;
+}
+
+/* REGISTRO */
+.register {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.register a {
+    color: #5a4bff;
+    font-weight: bold;
+    text-decoration: none;
+}
